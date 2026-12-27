@@ -7,12 +7,12 @@ import {
 } from "./dates";
 
 describe("formatEventDay", () => {
-  it("returns day number and short month in Polish", () => {
-    expect(formatEventDay("2026-03-15")).toEqual({ day: 15, month: "MAR" });
+  it("returns day number, short month in Polish and year", () => {
+    expect(formatEventDay("2026-03-15")).toEqual({ day: 15, month: "MAR", year: 2026 });
   });
 
   it("handles the last day of December", () => {
-    expect(formatEventDay("2026-12-31")).toEqual({ day: 31, month: "GRU" });
+    expect(formatEventDay("2026-12-31")).toEqual({ day: 31, month: "GRU", year: 2026 });
   });
 });
 

@@ -4,6 +4,7 @@ import { Header } from "../components/layout/Header";
 import { Footer } from "../components/layout/Footer";
 import { TopicIcon } from "../components/TopicIcon";
 import type { ContentTopic } from "../types/config";
+import { sanitizeHtml } from "../utils/sanitizeHtml";
 
 export function ContentPage({
   title,
@@ -75,7 +76,7 @@ export function ContentPage({
                 <h2 className="mb-4 font-heading text-2xl font-bold text-primary">{selected.title}</h2>
                 <div
                   className="rich-content font-body text-ink"
-                  dangerouslySetInnerHTML={{ __html: selected.content }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(selected.content) }}
                 />
               </article>
             )}

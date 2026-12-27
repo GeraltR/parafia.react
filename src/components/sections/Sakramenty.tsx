@@ -3,6 +3,7 @@ import { Collapse } from "@mui/material";
 import { fetchSakramentyTopics } from "../../api/contentTopics";
 import { TopicIcon } from "../TopicIcon";
 import type { ContentTopic } from "../../types/config";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 const LG_GRID_COLS: Record<number, string> = {
   1: "lg:grid-cols-1",
@@ -70,7 +71,7 @@ export function Sakramenty() {
               <h3 className="mb-3 font-heading text-lg font-bold text-primary">{topic.title}</h3>
               <div
                 className="rich-content font-body text-ink"
-                dangerouslySetInnerHTML={{ __html: topic.content }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(topic.content) }}
               />
             </div>
           </Collapse>

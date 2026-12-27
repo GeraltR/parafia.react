@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { fetchLiturgiaTopics, fetchParafiaTopics } from "./api/contentTopics";
 import { trackPageView } from "./api/pageViews";
@@ -10,9 +10,18 @@ import { CookieNotice } from "./components/CookieNotice";
 import { VersionUpdateModal } from "./components/VersionUpdateModal";
 import { Home } from "./pages/Home";
 import { LegalPage } from "./pages/LegalPage";
-import { ContentPage } from "./pages/ContentPage";
-import { EventsPage, NewsPage } from "./pages/ArticlesPage";
 import { EVENTS_PATH, NEWS_PATH } from "./components/articles/ArticleItems";
+import { sanitizeHtml } from "./utils/sanitizeHtml";
+
+const ContentPage = lazy(() =>
+  import("./pages/ContentPage").then((module) => ({ default: module.ContentPage })),
+);
+const EventsPage = lazy(() =>
+  import("./pages/ArticlesPage").then((module) => ({ default: module.EventsPage })),
+);
+const NewsPage = lazy(() =>
+  import("./pages/ArticlesPage").then((module) => ({ default: module.NewsPage })),
+);
 
 function AppShell() {
   const state = useConfigState();
@@ -39,39 +48,41 @@ function AppShell() {
 
   return (
     <SiteThemeProvider theme={state.config.theme}>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/parafia" element={<ContentPage title="Parafia" fetchTopics={fetchParafiaTopics} />} />
-        <Route path="/liturgia" element={<ContentPage title="Liturgia" fetchTopics={fetchLiturgiaTopics} />} />
-        <Route path={`${EVENTS_PATH}/:id?`} element={<EventsPage />} />
-        <Route path={`${NEWS_PATH}/:id?`} element={<NewsPage />} />
-        <Route
-          path="/polityka-prywatnosci"
-          element={
-            <LegalPage title="Polityka prywatności">
-              {state.config.theme.privacyPolicy && (
-                <div
-                  className="rich-content font-body leading-relaxed text-ink-soft"
-                  dangerouslySetInnerHTML={{ __html: state.config.theme.privacyPolicy }}
-                />
-              )}
-            </LegalPage>
-          }
-        />
-        <Route
-          path="/deklaracja-dostepnosci"
-          element={
-            <LegalPage title="Deklaracja dostępności">
-              {state.config.theme.accessibilityStatement && (
-                <div
-                  className="rich-content font-body leading-relaxed text-ink-soft"
-                  dangerouslySetInnerHTML={{ __html: state.config.theme.accessibilityStatement }}
-                />
-              )}
-            </LegalPage>
-          }
-        />
-      </Routes>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/parafia" element={<ContentPage title="Parafia" fetchTopics={fetchParafiaTopics} />} />
+          <Route path="/liturgia" element={<ContentPage title="Liturgia" fetchTopics={fetchLiturgiaTopics} />} />
+          <Route path={`${EVENTS_PATH}/:id?`} element={<EventsPage />} />
+          <Route path={`${NEWS_PATH}/:id?`} element={<NewsPage />} />
+          <Route
+            path="/polityka-prywatnosci"
+            element={
+              <LegalPage title="Polityka prywatności">
+                {state.config.theme.privacyPolicy && (
+                  <div
+                    className="rich-content font-body leading-relaxed text-ink-soft"
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(state.config.theme.privacyPolicy) }}
+                  />
+                )}
+              </LegalPage>
+            }
+          />
+          <Route
+            path="/deklaracja-dostepnosci"
+            element={
+              <LegalPage title="Deklaracja dostępności">
+                {state.config.theme.accessibilityStatement && (
+                  <div
+                    className="rich-content font-body leading-relaxed text-ink-soft"
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(state.config.theme.accessibilityStatement) }}
+                  />
+                )}
+              </LegalPage>
+            }
+          />
+        </Routes>
+      </Suspense>
       <ScrollToTopButton />
       <CookieNotice />
       <VersionUpdateModal />

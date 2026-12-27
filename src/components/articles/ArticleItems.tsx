@@ -5,6 +5,7 @@ import {
   formatNewsDate,
 } from "../../utils/dates";
 import type { EventItem, NewsItem } from "../../types/config";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 export const DEFAULT_NEWS_IMAGE = "/img/elzbieta_czysta.jpg";
 
@@ -127,7 +128,7 @@ export function EventDetail({ event }: { event: EventItem }) {
       {event.body ? (
         <div
           className="rich-content font-body text-ink"
-          dangerouslySetInnerHTML={{ __html: event.body }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(event.body) }}
         />
       ) : (
         <p className="font-body text-sm text-ink-soft">{event.description}</p>
@@ -160,7 +161,7 @@ export function NewsDetail({ news }: { news: NewsItem }) {
       {news.body ? (
         <div
           className="rich-content font-body text-ink"
-          dangerouslySetInnerHTML={{ __html: news.body }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(news.body) }}
         />
       ) : (
         <p className="font-body text-sm text-ink-soft">{news.excerpt}</p>

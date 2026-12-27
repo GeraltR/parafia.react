@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { useConfig } from "../../context/configHooks";
 import { PriestAvatarIcon } from "../Icon/PriestAvatar";
 import type { MassTime, Pastor } from "../../types/config";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 function MassTimesList({ massTimes }: { massTimes: MassTime[] }) {
   return (
@@ -67,7 +68,7 @@ function PastorCard({
       </div>
       <div
         className="rich-content font-body text-sm text-ink-soft"
-        dangerouslySetInnerHTML={{ __html: pastor.duties }}
+        dangerouslySetInnerHTML={{ __html: sanitizeHtml(pastor.duties) }}
       />
     </div>
   );

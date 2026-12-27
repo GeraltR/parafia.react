@@ -1,5 +1,6 @@
 import { useConfig } from "../../context/configHooks";
 import type { InfoItem } from "../../types/config";
+import { sanitizeHtml } from "../../utils/sanitizeHtml";
 
 function InfoItemBlock({ item }: { item: InfoItem }) {
   const hasImage = Boolean(item.image);
@@ -26,7 +27,7 @@ function InfoItemBlock({ item }: { item: InfoItem }) {
         <p className="mb-3.5 font-body text-[0.86rem] font-semibold leading-relaxed text-ink">{item.shortInfo}</p>
         <div
           className="rich-content font-body text-[0.86rem] leading-relaxed text-ink-soft"
-          dangerouslySetInnerHTML={{ __html: item.description }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.description) }}
         />
       </div>
 
@@ -57,7 +58,7 @@ function InfoItemBlock({ item }: { item: InfoItem }) {
           {hasInformation && (
             <div
               className="rich-content font-body text-[0.78rem] leading-relaxed text-ink-soft"
-              dangerouslySetInnerHTML={{ __html: item.information ?? "" }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.information ?? "") }}
             />
           )}
         </div>
